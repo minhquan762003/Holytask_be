@@ -1,15 +1,13 @@
 package com.mq76.holyTask_be.service;
 
-import com.mq76.holyTask_be.model.MassSchedule;
-import com.mq76.holyTask_be.model.ResponseObject;
-
+import com.mq76.holyTask_be.dto.ResponseObject;
+import com.mq76.holyTask_be.entity.MassSchedule;
 import java.time.LocalDateTime;
-import java.util.List;
-
 
 public interface MassScheduleService {
     ResponseObject createOrUpdateMass(MassSchedule mass);
+
     ResponseObject getByPriestId(Integer priestId);
+
     ResponseObject findByDatetimeBetween(LocalDateTime from, LocalDateTime to);
 }
-

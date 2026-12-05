@@ -1,25 +1,34 @@
-version: '3.8'
+# Chạy local: Oracle Free + backend. App dùng native query của Oracle (TRUNC, TO_DATE) nên không dùng MySQL.
 services:
-  mysql:
-    image: mysql:8.0
+  oracle:
+    image: gvenzl/oracle-free:23-slim
     environment:
-      MYSQL_ROOT_PASSWORD: 123456
-      MYSQL_DATABASE: holy_task
+      ORACLE_PASSWORD: ${ORACLE_PASSWORD:-oracle}
+      APP_USER: ${DB_USERNAME:-holytask}
+      APP_USER_PASSWORD: ${DB_PASSWORD:-holytask}
     ports:
-      - "3306:3306"
+      - "1521:1521"
+    healthcheck:
+      test: ["CMD", "healthcheck.sh"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
     networks:
       - app-network
 
   app:
     build: .
     environment:
-      - DB_URL=jdbc:mysql://mysql:3306/holy_task
-      - DB_USERNAME=root
-      - DB_PASSWORD=123456
+      DB_URL: jdbc:oracle:thin:@//oracle:1521/FREEPDB1
+      DB_USERNAME: ${DB_USERNAME:-holytask}
+      DB_PASSWORD: ${DB_PASSWORD:-holytask}
+      JWT_SECRET: ${JWT_SECRET:-}
+      SENDGRID_API_KEY: ${SENDGRID_API_KEY:-}
     ports:
       - "8080:8080"
     depends_on:
-      - mysql
+      oracle:
+        condition: service_healthy
     networks:
       - app-network
 
