@@ -57,7 +57,7 @@ public class PriestProfileServiceImpl implements PriestProfileService {
     }
 
     @Override
-    public ResponseObject updateProfile(EditProfile editProfile, Integer userId) {
+    public ResponseObject updateProfile(EditProfile editProfile, Integer userId, boolean allowParishChange) {
         try {
             Optional<User> optionalUser = userRepository.findById(userId);
             if (optionalUser.isEmpty()) {
@@ -77,7 +77,9 @@ public class PriestProfileServiceImpl implements PriestProfileService {
             priestProfile.setFullName(editProfile.getFullName());
             priestProfile.setBio(editProfile.getBio());
             priestProfile.setOrdinationDate(editProfile.getOrdinationDate());
-            updateParish(priestProfile, editProfile.getParishId());
+            if (allowParishChange && editProfile.getParishId() != null) {
+                updateParish(priestProfile, editProfile.getParishId());
+            }
 
             priestProfileRepository.save(priestProfile);
             return ResponseObject.success(editProfile);

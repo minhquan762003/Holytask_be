@@ -1,10 +1,13 @@
 package com.mq76.holyTask_be.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
 import java.util.Date;
 import java.util.List;
 import lombok.AllArgsConstructor;
+import lombok.EqualsAndHashCode;
+import lombok.ToString;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import org.hibernate.annotations.CreationTimestamp;
@@ -55,6 +58,10 @@ public class ParishionerProfile {
     @UpdateTimestamp
     private Date updatedAt;
 
+    /** Không serialize: tránh vòng lặp JSON; dùng API /api/sacrament để lấy sổ bí tích. */
+    @JsonIgnore
+    @ToString.Exclude
+    @EqualsAndHashCode.Exclude
     @OneToMany(mappedBy = "parishioner")
     private List<SacramentRecord> sacramentRecords;
 }

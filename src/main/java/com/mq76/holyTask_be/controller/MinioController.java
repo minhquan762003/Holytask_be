@@ -20,8 +20,8 @@ public class MinioController {
     private final DocumentsService documentsService;
 
     @PostMapping("/upload")
-    @PreAuthorize("hasAnyAuthority('ADMIN', 'PRIEST')")
-    public ResponseEntity<ResponseObject> upload(
+    @PreAuthorize("@access.has('PASTORAL_WORK')")
+        public ResponseEntity<ResponseObject> upload(
         @RequestParam("file") MultipartFile file,
         @RequestParam("fileType") Integer fileType,
         @RequestParam("description") String description,
@@ -41,8 +41,8 @@ public class MinioController {
     }
 
     @GetMapping("/download/{fileName}")
-    @PreAuthorize("hasAnyAuthority('ADMIN', 'PRIEST')")
-    public ResponseEntity<byte[]> download(
+    @PreAuthorize("@access.has('PASTORAL_WORK')")
+        public ResponseEntity<byte[]> download(
         @PathVariable String fileName,
         @RequestParam(name = "preview", required = false, defaultValue = "false") boolean preview
     ) {

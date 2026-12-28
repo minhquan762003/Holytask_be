@@ -30,19 +30,19 @@ public class UserController extends BaseController {
     }
 
     @GetMapping("/userId/{userId}")
-    @PreAuthorize("hasAnyAuthority('ADMIN', 'PRIEST')")
-    public ResponseEntity<ResponseObject> getUserById(@PathVariable Integer userId) {
+    @PreAuthorize("@access.isSelfUser(#userId)")
+        public ResponseEntity<ResponseObject> getUserById(@PathVariable Integer userId) {
         return respond(userService.getUserById(userId));
     }
 
     @GetMapping("/getAllUsers")
-    @PreAuthorize("hasAuthority('ADMIN')")
+    @PreAuthorize("@access.has('SYSTEM_ADMIN')")
     public ResponseEntity<ResponseObject> getAllUsers() {
         return respond(userService.getAllUsers());
     }
 
     @PutMapping("/updateUsers")
-    @PreAuthorize("hasAuthority('ADMIN')")
+    @PreAuthorize("@access.has('SYSTEM_ADMIN')")
     public ResponseEntity<ResponseObject> updateUsers(
         @RequestBody User user,
         @AuthenticationPrincipal UserPrincipal userPrincipal
@@ -51,8 +51,8 @@ public class UserController extends BaseController {
     }
 
     @PutMapping("/resetPassword/{userId}")
-    @PreAuthorize("hasAnyAuthority('ADMIN', 'PRIEST')")
-    public ResponseEntity<ResponseObject> resetPassword(
+    @PreAuthorize("@access.isSelfUser(#userId)")
+        public ResponseEntity<ResponseObject> resetPassword(
         @PathVariable Integer userId,
         @RequestBody ResetPassRequest resetPassRequest
     ) {

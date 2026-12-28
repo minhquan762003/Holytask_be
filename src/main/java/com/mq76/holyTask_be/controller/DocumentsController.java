@@ -15,20 +15,20 @@ public class DocumentsController extends BaseController {
     private final DocumentsService documentsService;
 
     @GetMapping("/priestId/{priestId}")
-    @PreAuthorize("hasAnyAuthority('ADMIN', 'PRIEST')")
-    public ResponseEntity<ResponseObject> getDocByPriestId(@PathVariable Integer priestId) {
+    @PreAuthorize("@access.isSelfPriest(#priestId)")
+        public ResponseEntity<ResponseObject> getDocByPriestId(@PathVariable Integer priestId) {
         return respond(documentsService.getDocumentByPriestId(priestId));
     }
 
     @PutMapping("/deleteDoc/{docId}")
-    @PreAuthorize("hasAnyAuthority('ADMIN', 'PRIEST')")
-    public ResponseEntity<ResponseObject> deleteDocById(@PathVariable Long docId) {
+    @PreAuthorize("@access.ownsDocument(#docId)")
+        public ResponseEntity<ResponseObject> deleteDocById(@PathVariable Long docId) {
         return respond(documentsService.deleteDocuments(docId));
     }
 
     @GetMapping("/findByName/{name}")
-    @PreAuthorize("hasAnyAuthority('ADMIN', 'PRIEST')")
-    public ResponseEntity<ResponseObject> getDocumentsByName(@PathVariable String name) {
+    @PreAuthorize("@access.has('PASTORAL_WORK')")
+        public ResponseEntity<ResponseObject> getDocumentsByName(@PathVariable String name) {
         return respond(documentsService.findByName(name));
     }
 }

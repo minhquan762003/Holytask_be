@@ -20,6 +20,11 @@ public class Parish {
     private String name;
     private String location;
 
+    /** Giáo hạt chứa giáo xứ (null = chưa xếp vào giáo hạt nào). */
+    @ManyToOne
+    @JoinColumn(name = "deanery_id")
+    private Deanery deanery;
+
     @Column(name = "updated_user")
     private String updatedUser;
 

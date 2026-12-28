@@ -11,5 +11,9 @@ public interface PriestProfileService {
 
     ResponseObject getByParishId(Integer parishId);
 
-    ResponseObject updateProfile(EditProfile editProfile, Integer userId);
+    /**
+     * @param allowParishChange chỉ quản trị hệ thống được đổi giáo xứ qua hồ sơ; các trường hợp khác
+     *     giáo xứ do cấp trên bổ nhiệm (API /api/access/users/{id}/assignment).
+     */
+    ResponseObject updateProfile(EditProfile editProfile, Integer userId, boolean allowParishChange);
 }
